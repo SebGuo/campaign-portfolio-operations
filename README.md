@@ -1,6 +1,6 @@
-[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **06** &nbsp; / &nbsp; Project delivery
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **M05** &nbsp; / &nbsp; Project delivery
 
-# Campaign portfolio operations
+# Campaign Portfolio Operations
 
 **[Interactive Gantt chart ↗](https://sebguo.github.io/campaign-portfolio-operations/)** · [Launch playbook](PLAYBOOK.md) · [Briefs](campaigns.csv) · [SQL audit](sql/audit.sql) · [Schedule](results/schedule.csv)
 
