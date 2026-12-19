@@ -1,4 +1,4 @@
-[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **M05** &nbsp; / &nbsp; Project delivery
+[Sebastian Guo](https://github.com/SebGuo) &nbsp; / &nbsp; **M05** &nbsp; / &nbsp; Project delivery &nbsp; / &nbsp; [Case study](https://sebguo.github.io/cases/m05/) · [Portfolio](https://sebguo.github.io/)
 
 # Campaign Portfolio Operations
 

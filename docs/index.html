@@ -4,9 +4,28 @@
 <meta name="theme-color" content="#080b10">
 <title>M05 · Campaign scheduling | Sebastian Guo</title>
 <link rel="stylesheet" href="style.css?v=2">
+<style>
+.sg-brief{--h:var(--accent);--tx:#c4cfda;--rule:#303a47;--fill:#111822;border-block:1px solid var(--rule);margin:0 0 16px;font:400 14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--tx)}
+body.bb .sg-brief{--h:#7ce6ff;--tx:#cbd6ef;--rule:#394059;--fill:#141b31}
+.sg-brief>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;text-align:left;letter-spacing:normal;color:var(--tx);font:inherit}
+.sg-brief>summary::-webkit-details-marker{display:none}
+.sg-brief>summary:hover,.sg-brief>summary strong,.sg-brief a,.sg-brief b{color:var(--h)}
+.sg-brief>summary strong{font-size:13px;font-weight:700;white-space:nowrap;letter-spacing:.01em}
+.sg-brief>summary:after{content:"+";margin-left:auto;color:var(--h);font:500 21px/1 Arial}
+.sg-brief[open]>summary:after{content:"−"}
+.sg-brief>summary:focus-visible,.sg-brief a:focus-visible{outline:2px solid var(--h);outline-offset:3px}
+.sg-brief .sg-meta{font-size:12px;line-height:1.55;color:var(--tx);padding:3px 0 12px}
+.sg-brief .sg-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;background:var(--fill);padding:18px 20px}
+.sg-brief .sg-parts b{display:block;font-size:13px;letter-spacing:.01em;margin-bottom:4px}
+.sg-brief .sg-notes{padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;font-size:13px}
+.sg-brief a,.sg-portfolio{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sg-overview{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:4px 0 18px;font-size:14px;line-height:1.55}
+.sg-overview a{color:#ab1230;white-space:nowrap}
+@media(max-width:850px){.sg-brief .sg-parts,.sg-brief .sg-notes{grid-template-columns:1fr;gap:13px}.sg-brief>summary{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0}.sg-brief>summary:after{grid-column:2;grid-row:1/3}.sg-brief .sg-parts{padding:14px}.sg-overview{display:grid;gap:6px}}
+</style>
 </head><body>
 <div class="mast">
-  <a class="identity" href="https://github.com/SebGuo"><span aria-hidden="true">SG</span>Sebastian Guo</a>
+  <a class="identity" href="https://sebguo.github.io/"><span aria-hidden="true">SG</span>Sebastian Guo</a>
   <div class="dest" role="navigation" aria-label="Portfolio">
     <a href="https://sebguo.github.io/global-app-distribution-operations/">Mobile</a>
     <a href="https://sebguo.github.io/exchange-growth-analytics/results/">Growth</a>
@@ -25,6 +44,7 @@
   <p>Fit ten campaigns into 15 working days without overloading design, QA or operations.</p>
   <div class="meta"><span>3 teams</span><span>Illustrative schedule</span><span>USD</span></div>
 </header>
+<details class="sg-brief"><summary><strong>Case brief</strong><span>Moving three launches clears 12 hours of excess demand and preserves all three fixed dates in the simulation.</span></summary><div class="sg-meta">Sebastian Guo &nbsp; / &nbsp; MEXC Global · Marketing &amp; Strategy Manager · UK &nbsp; / &nbsp; Independent simulation</div><div class="sg-parts"><div><b>Contribution</b>Coordinated cross-functional launch planning at MEXC and tracked ten campaigns across four workstreams. Built an independent planner to test how changing dates affects staffing needs.</div><div><b>Analysis</b>Set daily capacity limits, dependencies and deadlines. Used Python to search for feasible schedules and SQL to audit the result against the original constraints.</div><div><b>Decision</b>Move mobile access from day 3 to 5, first trade training from day 7 to 9 and token education from day 7 to 8. This removes 12 hours of excess demand while protecting all three fixed dates.</div></div><div class="sg-notes"><div><b>Scope</b> &nbsp;The schedule and staffing assumptions are illustrative. The 12 hours measure conflicts in the simulated plan, not actual staff savings.</div><div><a href="https://sebguo.github.io/cases/m05/">Full case</a> &nbsp; / &nbsp; <a href="https://github.com/SebGuo/campaign-portfolio-operations">Code</a> &nbsp; / &nbsp; <a href="https://sebguo.github.io/">Portfolio</a></div></div></details>
 <div class="strip"><label>Team capacity<select id="team"><option>Standard</option><option>Extra cover</option><option>Lean team</option></select></label><span>Compare requested and revised dates under different staffing levels.</span></div>
 <div id="summary" class="kpis" aria-live="polite"></div>
 <section><div class="row"><h2>Launch calendar</h2><div id="switch"><button id="original">Requested dates</button><button id="revised">Revised dates</button></div></div>
