@@ -4,6 +4,8 @@
 
 **[Interactive Gantt chart ↗](https://sebguo.github.io/campaign-portfolio-operations/)** · [Launch playbook](PLAYBOOK.md) · [Briefs](campaigns.csv) · [SQL audit](sql/audit.sql) · [Schedule](results/schedule.csv)
 
+[![Revised launch calendar and capacity by team](dashboard-preview.jpg)](https://sebguo.github.io/campaign-portfolio-operations/)
+
 **Ten campaigns share three teams. Which dates should move?** The requested plan exceeds daily capacity by 12 hours across five team-days. With standard cover, moving three launches removes every conflict while protecting all three fixed dates.
 
 | Campaign | Request → revision | Decision |

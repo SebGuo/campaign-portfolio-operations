@@ -1,48 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Campaign capacity planner | Sebastian Guo</title><link rel="stylesheet" href="style.css">
-<style>
-#chart{display:grid;grid-template-columns:190px repeat(15,minmax(36px,1fr));min-width:770px;margin-top:16px;align-items:stretch}
-.cell,.name{border-bottom:1px solid #e7ece9;min-height:34px;display:flex;align-items:center;font-size:13px}
-.cell{justify-content:center;border-left:1px solid #eef2f1;position:relative}
-.name{position:sticky;left:0;background:#fff;z-index:2;justify-content:space-between;padding-right:10px;font-weight:600}
-.cell b{font-size:11px;width:100%;height:22px;display:flex;align-items:center;justify-content:center}
-.cell i{display:block;width:100%;height:16px}
-.name small{font-size:11px;letter-spacing:0;color:var(--green)}
-.head{font-size:11px;color:var(--mid);font-weight:bold;min-height:26px}
-.design{background:#d6e5f1;color:#345376}.qa{background:#ffe5c5;color:#784315}.launch{background:#007369;color:white;border-radius:4px 0 0 4px}.active{background:#b4ddd1}
-.legend{margin-top:12px}.legend i{font-style:normal;padding:3px 8px;border-radius:3px}
-.hot{background:#f9ddce;color:#8f3418;font-weight:600}
-#load .cell{min-height:34px;font-size:12px}
-#load{display:grid;grid-template-columns:190px repeat(15,minmax(36px,1fr));min-width:770px}
-#switch{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
-#warning{margin-bottom:0}
-#chart .cell:nth-child(16n+7),#chart .cell:nth-child(16n+12){border-left:2px solid #c1d1cf}
-@media(max-width:600px){#chart,#load{grid-template-columns:151px repeat(15,35px);min-width:676px}.name{font-size:12px}}
-</style></head><body>
-<nav><a href="https://github.com/SebGuo">Sebastian Guo</a><small>06 &nbsp; / &nbsp; Project delivery</small><a href="https://github.com/SebGuo/campaign-portfolio-operations">Methods &amp; code ↗</a></nav>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>Campaign scheduling | Sebastian Guo</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head><body>
+<div class="mast">
+  <a class="identity" href="https://github.com/SebGuo"><span aria-hidden="true">SG</span>Sebastian Guo</a>
+  <div class="dest" role="navigation" aria-label="Portfolio">
+    <a href="https://sebguo.github.io/global-app-distribution-operations/">Mobile</a>
+    <a href="https://sebguo.github.io/exchange-growth-analytics/results/">Growth</a>
+    <a href="https://sebguo.github.io/event-commercial-analytics/">Events</a>
+    <a href="https://sebguo.github.io/customer-reactivation-analytics/">Reactivation</a>
+    <a href="https://sebguo.github.io/campaign-portfolio-operations/" aria-current="page">Planning</a>
+    <a href="https://sebguo.github.io/ai-financial-sentiment-analytics/">Applied AI<svg class="out" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+  </div>
+  <a class="source" href="https://github.com/SebGuo/campaign-portfolio-operations">Methods &amp; code <svg class="out" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+</div>
 <main>
-<header><div><div class="tag">Campaign operations · Illustrative schedule</div>
-<h1>Which launches need to move?</h1>
-<p>Keep ten campaigns within their launch windows while sharing three teams.</p></div>
-<label>Team capacity<select id="team"><option>Standard</option><option>Extra cover</option><option>Lean team</option></select></label></header>
-<div id="summary" class="cards" aria-live="polite"></div>
+<header class="hero">
+  <div class="art" aria-hidden="true"></div>
+  <div class="eyebrow">Project delivery</div>
+  <h1>Campaign scheduling</h1>
+  <p>Fit ten campaigns into 15 working days without overloading design, QA or operations.</p>
+  <div class="meta"><span>3 teams</span><span>Illustrative schedule</span><span>USD</span></div>
+</header>
+<div class="strip"><label>Team capacity<select id="team"><option>Standard</option><option>Extra cover</option><option>Lean team</option></select></label><span>Compare requested and revised dates under different staffing levels.</span></div>
+<div id="summary" class="kpis" aria-live="polite"></div>
 <section><div class="row"><h2>Launch calendar</h2><div id="switch"><button id="original">Requested dates</button><button id="revised">Revised dates</button></div></div>
 <div class="legend"><i class="design">D &nbsp; Design</i><i class="qa">Q &nbsp; Quality check</i><i class="launch">L &nbsp; Launch</i><i class="active">Live</i><span>+n = working days moved</span></div>
 <div id="warning" aria-live="polite"></div>
 <div class="scroll"><div id="chart"></div><div id="load"></div></div>
-<p class="note">Workdays 1–15. Team rows show booked hours against daily capacity. Highlighted cells exceed capacity. Live days after launch use no additional hours in this model.</p>
+<p class="note">Workdays 1–15. Team rows show booked hours against daily capacity. An exclamation mark flags hours over capacity. Live days after launch use no additional hours in this model.</p>
 <aside id="summaryText"></aside></section>
 <section><div class="row"><h2>Delivery register</h2><a href="schedule.csv" download>Export all schedules ↓</a></div>
 <p class="note">A predecessor must launch at least one working day earlier. Priority 3 carries the highest penalty for delay.</p>
 <div class="scroll"><table><thead><tr><th>Campaign</th><th>Track</th><th>Lead</th><th>After</th><th>Priority</th><th>Window</th><th>Launch</th><th>Budget</th></tr></thead><tbody id="register"></tbody></table></div></section>
-<footer><span>Reconstructed planning exercise · Illustrative costs in USD</span><a href="https://github.com/SebGuo/campaign-portfolio-operations/blob/main/PLAYBOOK.md">Open launch playbook ↗</a></footer>
+<footer><span>Reconstructed planning exercise · Illustrative costs in USD</span><a href="https://github.com/SebGuo/campaign-portfolio-operations/blob/main/PLAYBOOK.md">Open launch playbook<svg class="out" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
 </main><script>
 const data=/*DATA*/{};
 const el=k=>document.getElementById(k);
 const days=Array.from({length:15},(_,j)=>j+1);
 const money=n=>'$'+n.toLocaleString('en-US');
-const card=(a,b,c)=>'<div><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>';
+const card=(a,b,c)=>'<div class="metric"><small>'+a+'</small><b class="value">'+b+'</b><span>'+c+'</span></div>';
 let revised=true;
 function render(){
  const sc=data.scenarios[el('team').value], old=sc.baseline, can=!!sc.revised;
@@ -59,7 +59,7 @@ function render(){
  const bar=offset===-2?'<b class="design">D</b>':offset===-1?'<b class="qa">Q</b>':offset===0?'<b class="launch">L</b>':offset>0&&offset<r.live?'<i class="active" aria-label="Live"></i>':'';
  return '<div class="cell">'+bar+'</div>';
  }).join('')}).join('');
- el('load').innerHTML=['Design','QA','Ops'].map((team,i)=>'<div class="name">'+team+'<small>'+sc.limits[i]+' h/day</small></div>'+x.daily.filter(c=>c.team===team).map(c=>'<div class="cell '+(c.excess?'hot':'')+'">'+(c.demand||'·')+'</div>').join('')).join('');
+ el('load').innerHTML=['Design','QA','Ops'].map((team,i)=>'<div class="name">'+team+'<small>'+sc.limits[i]+' h/day</small></div>'+x.daily.filter(c=>c.team===team).map(c=>'<div class="cell '+(c.excess?'hot':'')+'">'+(c.demand||'·')+(c.excess?' !':'')+'</div>').join('')).join('');
  const changes=data.rows.filter(r=>x.plan[r.code]!==r.requested).map(r=>r.campaign+' (day '+r.requested+' → '+x.plan[r.code]+')');
  el('summaryText').textContent=show?'Move '+changes.join(', ')+'. All three fixed launches stay in place.':can?'The requested dates overload '+old.breaches.length+' team-days. Switch to revised dates to inspect the smallest weighted delay.':'Day 3 is fixed for Welcome series. Mobile access must fit by day 5 and competes with the day 4 launches. Escalate the constraints before booking placements.';
  el('register').innerHTML=data.rows.map(r=>'<tr><td><b>'+r.code+' · '+r.campaign+'</b></td><td>'+r.track+'</td><td>'+r.lead+'</td><td>'+(r.requires||'—')+'</td><td>'+r.priority+'</td><td>'+r.requested+'–'+r.latest+'</td><td>'+x.plan[r.code]+'</td><td>'+money(r.budget)+'</td></tr>').join('');
