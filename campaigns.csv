@@ -1,0 +1,11 @@
+code,campaign,track,lead,requested,latest,live,creative,qa,ops,budget,priority,requires
+A,Welcome series,Regional,CRM,3,3,5,4,3,2,900,3,
+B,Deposit guide,Regional,Product,4,6,6,3,2,2,1300,2,
+C,First trade clinic,Regional,Education,7,10,3,4,2,3,700,1,B
+D,Member return,UK,CRM,4,7,7,3,2,3,1800,3,A
+E,Invite a friend,UK,Community,7,10,5,4,3,2,1200,2,D
+F,Partner Q&A,UK,Partnerships,8,8,1,2,2,3,500,3,
+G,Token education,Token,Education,7,9,3,3,2,2,600,2,
+H,Mobile access,Global,Product,3,5,8,3,2,2,1100,2,
+I,Feature release,Global,Product,6,6,4,3,3,3,1000,3,
+J,Feedback pulse,Global,Research,10,13,3,2,1,1,400,1,E

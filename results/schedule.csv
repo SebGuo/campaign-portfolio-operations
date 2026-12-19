@@ -1,0 +1,31 @@
+scenario,campaign,requested,launch,latest,shift,priority,budget_usd
+Standard,Welcome series,3,3,3,0,3,900
+Standard,Deposit guide,4,4,6,0,2,1300
+Standard,First trade clinic,7,9,10,2,1,700
+Standard,Member return,4,4,7,0,3,1800
+Standard,Invite a friend,7,7,10,0,2,1200
+Standard,Partner Q&A,8,8,8,0,3,500
+Standard,Token education,7,8,9,1,2,600
+Standard,Mobile access,3,5,5,2,2,1100
+Standard,Feature release,6,6,6,0,3,1000
+Standard,Feedback pulse,10,10,13,0,1,400
+Extra cover,Welcome series,3,3,3,0,3,900
+Extra cover,Deposit guide,4,4,6,0,2,1300
+Extra cover,First trade clinic,7,8,10,1,1,700
+Extra cover,Member return,4,4,7,0,3,1800
+Extra cover,Invite a friend,7,7,10,0,2,1200
+Extra cover,Partner Q&A,8,8,8,0,3,500
+Extra cover,Token education,7,7,9,0,2,600
+Extra cover,Mobile access,3,3,5,0,2,1100
+Extra cover,Feature release,6,6,6,0,3,1000
+Extra cover,Feedback pulse,10,10,13,0,1,400
+Lean team,Welcome series,3,,3,,3,900
+Lean team,Deposit guide,4,,6,,2,1300
+Lean team,First trade clinic,7,,10,,1,700
+Lean team,Member return,4,,7,,3,1800
+Lean team,Invite a friend,7,,10,,2,1200
+Lean team,Partner Q&A,8,,8,,3,500
+Lean team,Token education,7,,9,,2,600
+Lean team,Mobile access,3,,5,,2,1100
+Lean team,Feature release,6,,6,,3,1000
+Lean team,Feedback pulse,10,,13,,1,400
